@@ -1,0 +1,350 @@
+:root {
+    --bg-color: #111827;
+    --text-color: #f3f4f6;
+    --accent-color: #3b82f6;
+    --card-bg: #1f2937;
+    --border-color: #374151;
+    --winner-color: #10b981;
+    --font-family: 'Inter', sans-serif;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+header {
+    padding: 1rem 2rem;
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.controls button {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    font-weight: 600;
+    margin-left: 1rem;
+}
+
+.controls button:hover {
+    opacity: 0.9;
+}
+
+#bracket-container {
+    flex: 1;
+    overflow: auto;
+    padding: 2rem;
+    display: flex;
+}
+
+.round {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    margin-right: 2rem;
+    min-width: 200px;
+}
+
+.matchup {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.matchup::after {
+    content: '';
+    position: absolute;
+    right: -2rem;
+    top: 50%;
+    width: 2rem;
+    height: 2px;
+    background-color: var(--border-color);
+    display: none;
+    /* Logic to show lines needs to be more complex or handled via SVG/Canvas, simplified for CSS-only start */
+}
+
+.player {
+    padding: 0.5rem;
+    cursor: pointer;
+    border-radius: 0.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.player:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.player.winner {
+    background-color: rgba(16, 185, 129, 0.2);
+    border-left: 3px solid var(--winner-color);
+}
+
+.player-name {
+    font-weight: 600;
+}
+
+.player-meta {
+    font-size: 0.75rem;
+    color: #9ca3af;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.seed {
+    color: var(--accent-color);
+}
+
+.scorito-class {
+    padding: 0.1rem 0.3rem;
+    border-radius: 0.2rem;
+    font-weight: bold;
+    color: white;
+}
+
+.class-A {
+    background-color: #ef4444;
+}
+
+/* Red */
+.class-B {
+    background-color: #3b82f6;
+}
+
+/* Blue */
+.class-C {
+    background-color: #10b981;
+}
+
+/* Green */
+.class-D {
+    background-color: #f97316;
+}
+
+:root {
+    --bg-color: #111827;
+    --text-color: #f3f4f6;
+    --accent-color: #3b82f6;
+    --card-bg: #1f2937;
+    --border-color: #374151;
+    --winner-color: #10b981;
+    --font-family: 'Inter', sans-serif;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+header {
+    padding: 1rem 2rem;
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.controls button {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    font-weight: 600;
+    margin-left: 1rem;
+    transition: opacity 0.2s;
+}
+
+.controls button:hover {
+    opacity: 0.9;
+}
+
+/* Tab Navigation Styles */
+.tabs {
+    display: flex;
+    justify-content: center;
+    background-color: var(--card-bg);
+    padding: 0 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    color: #9ca3af;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.tab-btn:hover {
+    color: var(--text-color);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.tab-btn.active {
+    color: var(--accent-color);
+    border-bottom-color: var(--accent-color);
+}
+
+#bracket-container {
+    flex: 1;
+    overflow: auto;
+    padding: 2rem;
+    display: flex;
+}
+
+.round {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    margin-right: 2rem;
+    min-width: 200px;
+}
+
+.matchup {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.matchup::after {
+    content: '';
+    position: absolute;
+    right: -2rem;
+    top: 50%;
+    width: 2rem;
+    height: 2px;
+    background-color: var(--border-color);
+    display: none;
+    /* Logic to show lines needs to be more complex or handled via SVG/Canvas, simplified for CSS-only start */
+}
+
+.player {
+    padding: 0.5rem;
+    cursor: pointer;
+    border-radius: 0.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s;
+}
+
+.player:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.player.winner {
+    background-color: rgba(16, 185, 129, 0.2);
+    border-left: 3px solid var(--winner-color);
+}
+
+.player-name {
+    font-weight: 600;
+}
+
+.player-meta {
+    font-size: 0.75rem;
+    color: #9ca3af;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.seed {
+    color: var(--accent-color);
+}
+
+.scorito-class {
+    padding: 0.1rem 0.3rem;
+    border-radius: 0.2rem;
+    font-weight: bold;
+    color: white;
+}
+
+.class-A {
+    background-color: #ef4444;
+}
+
+/* Red */
+.class-B {
+    background-color: #3b82f6;
+}
+
+/* Blue */
+.class-C {
+    background-color: #10b981;
+}
+
+/* Green */
+.class-D {
+    background-color: #f97316;
+}
+
+/* Orange */
+.class-E {
+    background-color: #ec4899;
+}
+
+/* Pink */
+.class-F {
+    background-color: #a855f7;
+}
+
+/* Purple */
+.rating {
+    background-color: #4b5563;
+    color: #e5e7eb;
+    padding: 0.1rem 0.3rem;
+    border-radius: 0.2rem;
+    font-size: 0.7rem;
+    font-weight: bold;
+}

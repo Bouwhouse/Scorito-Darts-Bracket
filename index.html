@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDC World Darts Championship 2026 Bracket</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <h1>PDC World Darts Championship 2026</h1>
+            <div class="controls">
+                <button id="reset-btn">Reset Bracket</button>
+                <button id="export-btn">Export Predictions</button>
+                <button id="advice-btn">Get Advice</button>
+            </div>
+        </header>
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="Q1">Quarter 1</button>
+            <button class="tab-btn" data-tab="Q2">Quarter 2</button>
+            <button class="tab-btn" data-tab="Q3">Quarter 3</button>
+            <button class="tab-btn" data-tab="Q4">Quarter 4</button>
+            <button class="tab-btn" data-tab="Finals">Finals</button>
+        </div>
+        <main id="bracket-container">
+            <!-- Bracket will be rendered here -->
+        </main>
+    </div>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

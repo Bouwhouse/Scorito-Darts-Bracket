@@ -2,13 +2,24 @@ const container = document.getElementById('bracket-container');
 const resetBtn = document.getElementById('reset-btn');
 const exportBtn = document.getElementById('export-btn');
 const adviceBtn = document.getElementById('advice-btn');
+const nicknameToggle = document.getElementById('nickname-toggle');
 const tabBtns = document.querySelectorAll('.tab-btn');
 
 // State
 let winners = {};
 let currentTab = 'Q1'; // Q1, Q2, Q3, Q4, Finals
+let showNicknames = true;
 
 function init() {
+    // Initialize toggle state
+    if (nicknameToggle) {
+        showNicknames = nicknameToggle.checked;
+        nicknameToggle.addEventListener('change', (e) => {
+            showNicknames = e.target.checked;
+            renderBracket();
+        });
+    }
+
     renderBracket();
 
     if (resetBtn) resetBtn.addEventListener('click', resetBracket);
@@ -241,11 +252,20 @@ function createPlayerDiv(player, winner, roundIndex, matchIndex) {
         const flag = player.flag || '';
         const nickname = player.nickname || '';
 
-        div.setAttribute('title', nickname);
+        // Format name: "First 'Nickname' Last"
+        let displayName = player.name;
+        if (showNicknames && nickname) {
+            const firstSpaceIndex = player.name.indexOf(' ');
+            if (firstSpaceIndex !== -1) {
+                const firstName = player.name.substring(0, firstSpaceIndex);
+                const lastName = player.name.substring(firstSpaceIndex + 1);
+                displayName = `${firstName} '${nickname}' ${lastName}`;
+            }
+        }
 
         div.innerHTML = `
             <div>
-                <span class="player-name">${flag} ${player.name}</span>
+                <span class="player-name">${flag} ${displayName}</span>
             </div>
             <div class="player-meta">
                 ${player.seed ? `<span class="seed">(${player.seed})</span>` : ''}

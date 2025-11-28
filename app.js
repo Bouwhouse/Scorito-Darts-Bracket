@@ -11,6 +11,12 @@ let currentTab = 'Q1'; // Q1, Q2, Q3, Q4, Finals
 let showNicknames = true;
 
 function init() {
+    // Load from local storage
+    const savedWinners = localStorage.getItem('pdc2026_winners');
+    if (savedWinners) {
+        winners = JSON.parse(savedWinners);
+    }
+
     // Initialize toggle state
     if (nicknameToggle) {
         showNicknames = nicknameToggle.checked;
@@ -42,6 +48,7 @@ function init() {
 function resetBracket() {
     if (confirm('Are you sure you want to reset your bracket?')) {
         winners = {};
+        localStorage.removeItem('pdc2026_winners');
         renderBracket();
     }
 }
@@ -137,6 +144,7 @@ function getMatchupPlayers(roundIndex, matchIndex) {
 function handlePlayerClick(roundIndex, matchIndex, player) {
     if (!player) return;
     winners[`${roundIndex}-${matchIndex}`] = player;
+    localStorage.setItem('pdc2026_winners', JSON.stringify(winners));
     clearFutureRounds(roundIndex, matchIndex);
     renderBracket();
 }
@@ -148,6 +156,7 @@ function clearFutureRounds(roundIndex, matchIndex) {
 
     if (winners[key]) {
         delete winners[key];
+        localStorage.setItem('pdc2026_winners', JSON.stringify(winners));
         clearFutureRounds(nextRound, nextMatchIndex);
     }
 }

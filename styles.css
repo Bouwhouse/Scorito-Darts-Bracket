@@ -1,12 +1,25 @@
 :root {
+    /* Light Mode (Default) */
+    --bg-color: #f3f4f6;
+    --text-color: #111827;
+    --accent-color: #2563eb;
+    --card-bg: #ffffff;
+    --border-color: #e5e7eb;
+    --winner-color: #059669;
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --hover-bg: rgba(0, 0, 0, 0.05);
+}
+
+body.dark-mode {
+    /* Dark Mode */
     --bg-color: #111827;
     --text-color: #f3f4f6;
     --accent-color: #3b82f6;
     --card-bg: #1f2937;
     --border-color: #374151;
     --winner-color: #10b981;
-    --font-heading: 'Outfit', sans-serif;
-    --font-body: 'Inter', sans-serif;
+    --hover-bg: rgba(255, 255, 255, 0.05);
 }
 
 body {
@@ -86,7 +99,7 @@ h1 {
 
 .tab-btn:hover {
     color: var(--text-color);
-    background-color: rgba(255, 255, 255, 0.05);
+    background-color: var(--hover-bg);
 }
 
 .tab-btn.active {
@@ -129,7 +142,6 @@ h1 {
     height: 2px;
     background-color: var(--border-color);
     display: none;
-    /* Logic to show lines needs to be more complex or handled via SVG/Canvas, simplified for CSS-only start */
 }
 
 .player {
@@ -143,7 +155,7 @@ h1 {
 }
 
 .player:hover {
-    background-color: rgba(255, 255, 255, 0.05);
+    background-color: var(--hover-bg);
 }
 
 .player.winner {

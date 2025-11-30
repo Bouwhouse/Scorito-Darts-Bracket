@@ -9,8 +9,17 @@ const tabBtns = document.querySelectorAll('.tab-btn');
 let winners = {};
 let currentTab = 'Q1'; // Q1, Q2, Q3, Q4, Finals
 let showNicknames = true;
+let isDarkMode = false;
 
 function init() {
+    // Load theme from local storage
+    const savedTheme = localStorage.getItem('pdc2026_theme');
+    if (savedTheme === 'dark') {
+        isDarkMode = true;
+        document.body.classList.add('dark-mode');
+        updateThemeButton();
+    }
+
     // Load from local storage
     const savedWinners = localStorage.getItem('pdc2026_winners');
     if (savedWinners) {
@@ -31,6 +40,11 @@ function init() {
     if (resetBtn) resetBtn.addEventListener('click', resetBracket);
     if (exportBtn) exportBtn.addEventListener('click', exportPredictions);
     if (adviceBtn) adviceBtn.addEventListener('click', showAdvice);
+
+    const themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) {
+        themeBtn.addEventListener('click', toggleTheme);
+    }
 
     tabBtns.forEach(btn => {
         btn.addEventListener('click', () => {
@@ -53,17 +67,79 @@ function resetBracket() {
     }
 }
 
+function getStageName(roundIndex, matchIndex) {
+    if (roundIndex === 6) return "Final";
+    if (roundIndex === 5) return "Semi Final";
+
+    let quarter;
+    if (roundIndex === 0) quarter = Math.floor(matchIndex / 16) + 1;
+    else if (roundIndex === 1) quarter = Math.floor(matchIndex / 8) + 1;
+    else if (roundIndex === 2) quarter = Math.floor(matchIndex / 4) + 1;
+    else if (roundIndex === 3) quarter = Math.floor(matchIndex / 2) + 1;
+    else if (roundIndex === 4) quarter = matchIndex + 1;
+
+    const roundNames = ["Round 1", "Round 2", "Round 3", "Round 4", "Quarter Final"];
+    return `${roundNames[roundIndex]} (Q${quarter})`;
+}
+
 function exportPredictions() {
-    const predictions = [];
-    for (const [key, player] of Object.entries(winners)) {
-        predictions.push(`${key}: ${player.name}`);
+    const lines = [];
+    lines.push("PDC World Darts Championship 2026 - Predictions");
+    lines.push("===============================================\n");
+
+    const rounds = [64, 32, 16, 8, 4, 2, 1]; // Match counts per round
+
+    for (let r = 0; r < rounds.length; r++) {
+        const matchCount = rounds[r];
+        let roundHeaderAdded = false;
+
+        for (let m = 0; m < matchCount; m++) {
+            const key = `${r}-${m}`;
+            const winner = winners[key];
+
+            if (winner) {
+                if (!roundHeaderAdded) {
+                    lines.push(`--- Round ${r + 1} / ${getStageName(r, m).split(' (')[0]} ---`);
+                    roundHeaderAdded = true;
+                }
+
+                const [p1, p2] = getMatchupPlayers(r, m);
+                const loser = (p1 && p1.name === winner.name) ? p2 : p1;
+
+                const stage = getStageName(r, m);
+                const winnerStr = `${winner.name} [${winner.class}]`;
+                const loserStr = loser ? `${loser.name} [${loser.class}]` : "TBD";
+
+                lines.push(`${stage}: ${winnerStr} DEF. ${loserStr}`);
+            }
+        }
+        if (roundHeaderAdded) lines.push(""); // Empty line after round
     }
-    const blob = new Blob([predictions.join('\n')], { type: 'text/plain' });
+
+    if (lines.length === 2) {
+        lines.push("No predictions made yet.");
+    }
+
+    const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
     a.download = 'pdc-2026-predictions.txt';
     a.click();
+}
+
+function toggleTheme() {
+    isDarkMode = !isDarkMode;
+    document.body.classList.toggle('dark-mode');
+    localStorage.setItem('pdc2026_theme', isDarkMode ? 'dark' : 'light');
+    updateThemeButton();
+}
+
+function updateThemeButton() {
+    const btn = document.getElementById('theme-toggle');
+    if (btn) {
+        btn.textContent = isDarkMode ? '☀️ Light Mode' : '🌙 Dark Mode';
+    }
 }
 
 function showAdvice() {

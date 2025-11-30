@@ -61,7 +61,7 @@ const bracketData = [
     { name: "Michael van Gerwen", seed: 3, class: "A", flag: "🇳🇱", nickname: "Mighty Mike" }, { name: "Mitsuhiko Tatsunami", seed: null, class: "F", flag: "🇯🇵", nickname: "" },
     { name: "William O'Connor", seed: 46, class: "E", flag: "🇮🇪", nickname: "The Magpie" }, { name: "Krzysztof Kciuk", seed: null, class: "F", flag: "🇵🇱", nickname: "The Thumb" },
     { name: "Peter Wright", seed: 30, class: "D", flag: "🏴󠁧󠁢󠁳󠁣󠁴󠁿", nickname: "Snakebite" }, { name: "Noa-Lynn van Leuven", seed: null, class: "F", flag: "🇳🇱", nickname: "" },
-    { name: "Kim Huybrechts", seed: 39, class: "F", flag: "🇧🇪", nickname: "The Hurricane" }, { name: "Arno Merk", seed: null, class: "F", flag: "🇩🇪", nickname: "" },
+    { name: "Kim Huybrechts", seed: 39, class: "E", flag: "🇧🇪", nickname: "The Hurricane" }, { name: "Arno Merk", seed: null, class: "F", flag: "🇩🇪", nickname: "" },
     { name: "Gary Anderson", seed: 14, class: "B", flag: "🏴󠁧󠁢󠁳󠁣󠁴󠁿", nickname: "The Flying Scotsman" }, { name: "Adam Hunt", seed: null, class: "F", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", nickname: "The Hunter" },
     { name: "Connor Scutt", seed: null, class: "F", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", nickname: "The Sniper" }, { name: "Simon Whitlock", seed: 56, class: "F", flag: "🇦🇺", nickname: "The Wizard" },
     { name: "Jermaine Wattimena", seed: 19, class: "C", flag: "🇳🇱", nickname: "The Machine Gun" }, { name: "Dominik Gruellich", seed: null, class: "E", flag: "🇩🇪", nickname: "" },

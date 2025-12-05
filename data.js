@@ -1,7 +1,28 @@
-// 128 players, ordered by draw
-// Structure: Array of objects { name: "Player Name", seed: 1|null, class: "A"|"B"|... }
-// The order MUST be the exact draw order (Match 1 Top, Match 1 Bottom, Match 2 Top, Match 2 Bottom...)
+/**
+ * PDC World Darts Championship 2026 - Bracket Data
+ * 
+ * @typedef {Object} Player
+ * @property {string} name - Full name of the player
+ * @property {number|null} seed - Player's ranking/seed (1-96), or null for unseeded
+ * @property {string} class - Scorito fantasy class (A-F)
+ * @property {string} flag - Country flag emoji
+ * @property {string} nickname - Player's nickname/alias
+ */
 
+/**
+ * Bracket data containing all 128 players in draw order.
+ * Order MUST match the exact draw (Match 1 Top, Match 1 Bottom, Match 2 Top, Match 2 Bottom, etc.)
+ * 
+ * Scorito Class Distribution Requirements:
+ * - Class A: 3 players (Top tier)
+ * - Class B: 3 players
+ * - Class C: 3 players
+ * - Class D: 3 players
+ * - Class E: 4 players
+ * - Class F: 4 players (Lower tier)
+ * 
+ * @type {Player[]}
+ */
 const bracketData = [
     // Quarter 1
     { name: "Luke Littler", seed: 1, class: "A", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", nickname: "The Nuke" }, { name: "Darius Labanauskas", seed: 95, class: "E", flag: "🇱🇹", nickname: "Lucky D" },
@@ -75,3 +96,39 @@ const bracketData = [
     { name: "Daryl Gurney", seed: 22, class: "D", flag: "🇬🇧", nickname: "Superchin" }, { name: "Beau Greaves", seed: null, class: "E", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", nickname: "Beau 'n' Arrow" },
     { name: "Callan Rydz", seed: 41, class: "E", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", nickname: "The Riot" }, { name: "Patrik Kovacs", seed: null, class: "F", flag: "🇭🇺", nickname: "" }
 ];
+
+/**
+ * Validates the bracket data integrity
+ * @returns {Object} Validation result with status and any error messages
+ */
+function validateBracketData() {
+    const errors = [];
+
+    // Check total player count
+    if (bracketData.length !== 128) {
+        errors.push(`Expected 128 players, found ${bracketData.length}`);
+    }
+
+    // Count class distribution
+    const classCount = { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0 };
+    bracketData.forEach(player => {
+        if (classCount.hasOwnProperty(player.class)) {
+            classCount[player.class]++;
+        } else {
+            errors.push(`Invalid class "${player.class}" for player ${player.name}`);
+        }
+    });
+
+    // Log class distribution for reference
+    console.log('Bracket Data Validation - Class Distribution:', classCount);
+
+    if (errors.length > 0) {
+        console.error('Bracket Data Validation Failed:', errors);
+        return { valid: false, errors };
+    }
+
+    return { valid: true, classCount };
+}
+
+// Run validation on load (development check)
+validateBracketData();

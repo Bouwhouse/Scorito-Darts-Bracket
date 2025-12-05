@@ -18,26 +18,37 @@
         <header>
             <h1>PDC World Darts Championship 2026</h1>
             <div class="controls">
-                <label style="color: var(--text-color); margin-right: 1rem; cursor: pointer;">
-                    <input type="checkbox" id="nickname-toggle" checked> Show Nicknames
+                <label class="nickname-toggle-label">
+                    <input type="checkbox" id="nickname-toggle" checked aria-label="Toggle player nicknames">
+                    <span>Show Nicknames</span>
                 </label>
-                <button id="theme-toggle">🌙 Dark Mode</button>
-                <button id="reset-btn">Reset Bracket</button>
-                <button id="export-btn">Export Predictions</button>
-                <button id="advice-btn">Get Advice</button>
+                <button id="theme-toggle" aria-label="Toggle dark mode">🌙 Dark Mode</button>
+                <button id="reset-btn" aria-label="Reset bracket predictions">Reset Bracket</button>
+                <button id="export-btn" aria-label="Export predictions to file">Export Predictions</button>
+                <button id="share-btn" aria-label="Share bracket via URL">🔗 Share Bracket</button>
+                <button id="advice-btn" aria-label="Get Scorito team advice">Get Advice</button>
             </div>
         </header>
-        <div class="tabs">
-            <button class="tab-btn active" data-tab="Q1">Quarter 1</button>
-            <button class="tab-btn" data-tab="Q2">Quarter 2</button>
-            <button class="tab-btn" data-tab="Q3">Quarter 3</button>
-            <button class="tab-btn" data-tab="Q4">Quarter 4</button>
-            <button class="tab-btn" data-tab="Finals">Finals</button>
-        </div>
-        <main id="bracket-container">
+        <nav class="tabs" role="tablist" aria-label="Quarter selection">
+            <button class="tab-btn active" data-tab="Q1" role="tab" aria-selected="true"
+                aria-controls="bracket-container">Quarter 1</button>
+            <button class="tab-btn" data-tab="Q2" role="tab" aria-selected="false"
+                aria-controls="bracket-container">Quarter 2</button>
+            <button class="tab-btn" data-tab="Q3" role="tab" aria-selected="false"
+                aria-controls="bracket-container">Quarter 3</button>
+            <button class="tab-btn" data-tab="Q4" role="tab" aria-selected="false"
+                aria-controls="bracket-container">Quarter 4</button>
+            <button class="tab-btn" data-tab="Finals" role="tab" aria-selected="false"
+                aria-controls="bracket-container">Finals</button>
+        </nav>
+        <main id="bracket-container" role="tabpanel" aria-label="Bracket visualization">
             <!-- Bracket will be rendered here -->
         </main>
     </div>
+
+    <!-- Modal Container -->
+    <div id="modal-container"></div>
+
     <script src="data.js"></script>
     <script src="app.js"></script>
 </body>

@@ -1,29 +1,35 @@
 /**
- * PDC World Darts Championship 2026 - Bracket Data
- * 
- * @typedef {Object} Player
- * @property {string} name - Full name of the player
- * @property {number|null} seed - Player's ranking/seed (1-96), or null for unseeded
- * @property {string} class - Scorito fantasy class (A-F)
- * @property {string} flag - Country flag emoji
- * @property {string} nickname - Player's nickname/alias
+ * WK Darts 2027 (PDC World Darts Championship 2026/27) - Loting & spelers
+ *
+ * ┌──────────────────────────────────────────────────────────────────┐
+ * │ NA DE LOTING (ma 30 november 2026):                              │
+ * │ Zet in DRAW_2027 de 128 namen in lotingvolgorde:                 │
+ * │ wedstrijd 1 boven, wedstrijd 1 onder, wedstrijd 2 boven, ...     │
+ * │ Elke 32 namen vormen één kwart (Q1 t/m Q4).                      │
+ * │ Klasse, ranking, vlag en bijnaam komen automatisch uit           │
+ * │ scorito.js. Staat een naam daar niet in, gebruik dan een object: │
+ * │   { name: "...", class: "F", seed: null, flag: "🏳️", nickname: "" } │
+ * │ Zodra er 128 namen staan, schakelt de site vanzelf over.         │
+ * └──────────────────────────────────────────────────────────────────┘
+ *
+ * Tot die tijd draait de site op de loting van het WK 2026 (TEST_DRAW_2026),
+ * maar met de officiële Scorito-klassen van 2027 waar de speler al bekend is.
+ *
+ * Velden per speler (na verrijking):
+ *  - name      Volledige naam (uniek)
+ *  - seed      Positie op de PDC Order of Merit, of null
+ *  - class     Scorito-klasse A t/m F
+ *  - flag      Vlag-emoji
+ *  - nickname  Bijnaam
+ *  - rating    OPTIONEEL: eigen rating; gaat voor op Elo en ranking
+ *  - inScorito true als de speler in het officiële Scorito-veld van 2027 staat
  */
 
-/**
- * Bracket data containing all 128 players in draw order.
- * Order MUST match the exact draw (Match 1 Top, Match 1 Bottom, Match 2 Top, Match 2 Bottom, etc.)
- * 
- * Scorito Class Distribution Requirements:
- * - Class A: 3 players (Top tier)
- * - Class B: 3 players
- * - Class C: 3 players
- * - Class D: 3 players
- * - Class E: 4 players
- * - Class F: 4 players (Lower tier)
- * 
- * @type {Player[]}
- */
-const bracketData = [
+const DRAW_2027 = [
+    // "Luke Littler", "...", (128 namen)
+];
+
+const TEST_DRAW_2026 = [
     // Quarter 1
     { name: "Luke Littler", seed: 1, class: "A", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", nickname: "The Nuke" }, { name: "Darius Labanauskas", seed: 95, class: "E", flag: "🇱🇹", nickname: "Lucky D" },
     { name: "Mario Vandenbogaerde", seed: 68, class: "E", flag: "🇧🇪", nickname: "Super Mario" }, { name: "David Davies", seed: null, class: "F", flag: "🏴󠁧󠁢󠁷󠁬󠁳󠁿", nickname: "" },
@@ -74,7 +80,7 @@ const bracketData = [
     { name: "Cameron Menzies", seed: 26, class: "D", flag: "🏴󠁧󠁢󠁳󠁣󠁴󠁿", nickname: "Cammy" }, { name: "Charlie Manby", seed: null, class: "F", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", nickname: "" },
     { name: "Matt Campbell", seed: 52, class: "E", flag: "🇨🇦", nickname: "Ginja Ninja" }, { name: "Adam Sevada", seed: null, class: "F", flag: "🇺🇸", nickname: "" },
     { name: "Gian van Veen", seed: 10, class: "A", flag: "🇳🇱", nickname: "GVV" }, { name: "Cristo Reyes", seed: null, class: "F", flag: "🇪🇸", nickname: "The Spartan" },
-    { name: "Alan Souter", seed: 47, class: "E", flag: "🏴󠁧󠁢󠁳󠁣󠁴󠁿", nickname: "Soots" }, { name: "Teemu Harju", seed: null, class: "F", flag: "🇫🇮", nickname: "" },
+    { name: "Alan Soutar", seed: 47, class: "E", flag: "🏴󠁧󠁢󠁳󠁣󠁴󠁿", nickname: "Soots" }, { name: "Teemu Harju", seed: null, class: "F", flag: "🇫🇮", nickname: "" },
     { name: "Dimitri Van den Bergh", seed: 23, class: "D", flag: "🇧🇪", nickname: "The Dreammaker" }, { name: "Darren Beveridge", seed: null, class: "E", flag: "🏴󠁧󠁢󠁳󠁣󠁴󠁿", nickname: "Ice Cold" },
     { name: "Madars Razma", seed: 44, class: "E", flag: "🇱🇻", nickname: "Razmatazz" }, { name: "Jamai van den Herik", seed: null, class: "F", flag: "🇳🇱", nickname: "" },
 
@@ -86,7 +92,7 @@ const bracketData = [
     { name: "Gary Anderson", seed: 14, class: "B", flag: "🏴󠁧󠁢󠁳󠁣󠁴󠁿", nickname: "The Flying Scotsman" }, { name: "Adam Hunt", seed: null, class: "F", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", nickname: "The Hunter" },
     { name: "Connor Scutt", seed: null, class: "E", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", nickname: "The Sniper" }, { name: "Simon Whitlock", seed: 56, class: "F", flag: "🇦🇺", nickname: "The Wizard" },
     { name: "Jermaine Wattimena", seed: 19, class: "C", flag: "🇳🇱", nickname: "The Machine Gun" }, { name: "Dominik Gruellich", seed: null, class: "E", flag: "🇩🇪", nickname: "" },
-    { name: "Scott Williams", seed: 37, class: "E", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", nickname: "Shaggy" }, { name: "Paulo Nebrida", seed: null, class: "F", flag: "🇵🇭", nickname: "" },
+    { name: "Scott Williams", seed: 37, class: "E", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", nickname: "Shaggy" }, { name: "Paolo Nebrida", seed: null, class: "F", flag: "🇵🇭", nickname: "" },
     { name: "Danny Noppert", seed: 6, class: "B", flag: "🇳🇱", nickname: "The Freeze" }, { name: "Jurjen van der Velde", seed: null, class: "F", flag: "🇳🇱", nickname: "" },
     { name: "Nick Kenny", seed: null, class: "E", flag: "🏴󠁧󠁢󠁷󠁬󠁳󠁿", nickname: "" }, { name: "Justin Hood", seed: null, class: "E", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", nickname: "" },
     { name: "Ritchie Edhouse", seed: 27, class: "D", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", nickname: "Madhouse" }, { name: "Jonny Tata", seed: null, class: "F", flag: "🇳🇿", nickname: "" },
@@ -97,38 +103,99 @@ const bracketData = [
     { name: "Callan Rydz", seed: 41, class: "E", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", nickname: "The Riot" }, { name: "Patrik Kovacs", seed: null, class: "F", flag: "🇭🇺", nickname: "" }
 ];
 
+// ------------------------------------------------------------
+// Verrijken met het officiële Scorito-veld
+// ------------------------------------------------------------
+
+function normalizePlayerName(name) {
+    return String(name || '')
+        .replace(/ł/g, 'l').replace(/Ł/g, 'L').replace(/ø/g, 'o').replace(/ß/g, 'ss')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z]/g, '');
+}
+
+// Andere schrijfwijzen (PDC/media) → naam in Scorito
+const NAME_ALIASES = {
+    "Cam Crabtree": "Cameron Crabtree",
+    "Mickey Mansell": "Michael Mansell",
+    "Rob Owen": "Robert Owen",
+    "Darryl Pilgrim": "Darry Pilgrim",
+    "Dominik Grüllich": "Dominik Gruellich"
+};
+
+function loosePlayerName(name) {
+    return normalizePlayerName(name).replace(/ue/g, 'u').replace(/oe/g, 'o').replace(/ae/g, 'a');
+}
+
+const SCORITO_BY_NAME = new Map();
+(typeof SCORITO_FIELD !== 'undefined' ? SCORITO_FIELD : []).forEach(p => {
+    SCORITO_BY_NAME.set(normalizePlayerName(p.name), p);
+    if (!SCORITO_BY_NAME.has(loosePlayerName(p.name))) SCORITO_BY_NAME.set(loosePlayerName(p.name), p);
+});
+
+function findScoritoPlayer(name) {
+    const target = NAME_ALIASES[name] || name;
+    return SCORITO_BY_NAME.get(normalizePlayerName(target)) || SCORITO_BY_NAME.get(loosePlayerName(target)) || null;
+}
+
+function enrichPlayer(entry) {
+    const base = typeof entry === 'string' ? { name: entry } : { ...entry };
+    const official = findScoritoPlayer(base.name);
+    if (official) {
+        return {
+            ...base,
+            name: official.name,
+            seed: official.seed,
+            class: official.class,
+            flag: official.flag,
+            nickname: official.nickname || base.nickname || '',
+            scoritoId: official.scoritoId,
+            inScorito: true
+        };
+    }
+    if (!base.class) {
+        console.warn(`"${base.name}" staat niet in scorito.js; klasse F aangenomen`);
+    }
+    return {
+        seed: null, class: 'F', flag: '🏳️', nickname: '',
+        ...base,
+        inScorito: false
+    };
+}
+
+const USING_REAL_DRAW = DRAW_2027.length === 128;
+const bracketData = (USING_REAL_DRAW ? DRAW_2027 : TEST_DRAW_2026).map(enrichPlayer);
+
+const DATA_META = {
+    edition: 'WK Darts 2027',
+    isPlaceholder: !USING_REAL_DRAW,
+    // Een andere versie zorgt dat oude voorspellingen in de browser worden genegeerd
+    version: USING_REAL_DRAW ? 'loting-2027' : 'testdata-wk2026-klassen2027',
+    drawDate: '30 november 2026'
+};
+
 /**
- * Validates the bracket data integrity
- * @returns {Object} Validation result with status and any error messages
+ * Controleert de data op aantal spelers, dubbele namen en klasse-verdeling
  */
 function validateBracketData() {
     const errors = [];
+    if (bracketData.length !== 128) errors.push(`Verwacht 128 spelers, gevonden: ${bracketData.length}`);
 
-    // Check total player count
-    if (bracketData.length !== 128) {
-        errors.push(`Expected 128 players, found ${bracketData.length}`);
-    }
-
-    // Count class distribution
+    const seen = new Set();
     const classCount = { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0 };
-    bracketData.forEach(player => {
-        if (classCount.hasOwnProperty(player.class)) {
-            classCount[player.class]++;
-        } else {
-            errors.push(`Invalid class "${player.class}" for player ${player.name}`);
-        }
+    bracketData.forEach(p => {
+        if (seen.has(p.name)) errors.push(`Dubbele naam: ${p.name}`);
+        seen.add(p.name);
+        if (classCount.hasOwnProperty(p.class)) classCount[p.class]++;
+        else errors.push(`Onbekende klasse "${p.class}" bij ${p.name}`);
     });
 
-    // Log class distribution for reference
-    console.log('Bracket Data Validation - Class Distribution:', classCount);
-
-    if (errors.length > 0) {
-        console.error('Bracket Data Validation Failed:', errors);
-        return { valid: false, errors };
-    }
-
-    return { valid: true, classCount };
+    const notOfficial = bracketData.filter(p => !p.inScorito).map(p => p.name);
+    console.log('Klasse-verdeling:', classCount);
+    if (notOfficial.length) console.info(`Niet (of nog niet) in het Scorito-veld (${notOfficial.length}):`, notOfficial);
+    if (errors.length) console.error('Datacontrole mislukt:', errors);
+    return { valid: errors.length === 0, errors, classCount, notOfficial };
 }
 
-// Run validation on load (development check)
 validateBracketData();

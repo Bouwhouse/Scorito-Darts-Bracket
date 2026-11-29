@@ -1,55 +1,177 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PDC World Darts Championship 2026 Bracket</title>
+    <title>WK Darts 2027 Bracket & Scorito-planner</title>
+    <meta name="description" content="Voorspel het PDC WK Darts 2027, bekijk winkansen per wedstrijd en plan je Scorito-team en aanvoerders.">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@500;700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
-    <link rel="icon" type="image/png" href="favicon.png">
 </head>
 
 <body>
     <div id="app">
         <header>
-            <h1>PDC World Darts Championship 2026</h1>
+            <div class="header-title-container">
+                <svg class="logo-svg" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle cx="50" cy="50" r="46" fill="#111" stroke="#2a2a2a" stroke-width="2"/>
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="#C8102E" stroke-width="6" stroke-dasharray="12.57 12.57"/>
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="#0E7A4F" stroke-width="6" stroke-dasharray="12.57 12.57" stroke-dashoffset="12.57"/>
+                    <circle cx="50" cy="50" r="30" fill="#F2E8D0"/>
+                    <circle cx="50" cy="50" r="22" fill="none" stroke="#C8102E" stroke-width="4" stroke-dasharray="8.64 8.64"/>
+                    <circle cx="50" cy="50" r="22" fill="none" stroke="#0E7A4F" stroke-width="4" stroke-dasharray="8.64 8.64" stroke-dashoffset="8.64"/>
+                    <circle cx="50" cy="50" r="7" fill="#0E7A4F"/>
+                    <circle cx="50" cy="50" r="3.2" fill="#C8102E"/>
+                    <g class="logo-dart">
+                        <line x1="53" y1="47" x2="66" y2="34" stroke="#cfd4d8" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="64" y1="36" x2="80" y2="20" stroke="#8b9399" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M79 21 L84 4 L88 12 L96 16 Z" fill="#C8102E"/>
+                    </g>
+                </svg>
+                <div class="title-block">
+                    <h1>WK Darts 2027</h1>
+                    <span class="subtitle" data-translate="subtitle">Bracket & Scorito-planner</span>
+                </div>
+            </div>
             <div class="controls">
-                <label class="nickname-toggle-label">
-                    <input type="checkbox" id="nickname-toggle" checked aria-label="Toggle player nicknames">
-                    <span>Show Nicknames</span>
+                <label class="nickname-toggle-label" title="Bijnamen tonen">
+                    <input type="checkbox" id="nickname-toggle" aria-label="Toon bijnamen">
+                    <span data-translate="nicknames">Bijnamen</span>
                 </label>
-                <button id="theme-toggle" aria-label="Toggle dark mode">🌙 Dark Mode</button>
-                <button id="reset-btn" aria-label="Reset bracket predictions">Reset Bracket</button>
-                <button id="export-btn" aria-label="Export predictions to file">Export Predictions</button>
-                <button id="share-btn" aria-label="Share bracket via URL">🔗 Share Bracket</button>
-                <button id="advice-btn" aria-label="Get Scorito team advice">Get Advice</button>
+                <div class="model-switch-container" title="Kansmodel">
+                    <select id="model-select" class="model-select" aria-label="Kansmodel kiezen">
+                        <option value="elo" data-translate="model_elo">Elo</option>
+                        <option value="oom" data-translate="model_oom">Ranking</option>
+                    </select>
+                </div>
+                <button id="lang-toggle" aria-label="Wissel taal / Switch language">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="2" y1="12" x2="22" y2="12"></line>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                    <span id="lang-btn-text">NL</span>
+                </button>
+                <button id="theme-toggle" aria-label="Wissel donker/licht thema"></button>
+                <button id="reset-btn" aria-label="Bracket resetten">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+                        <path d="M21 3v5h-5"></path>
+                        <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+                        <path d="M3 21v-5h5"></path>
+                    </svg>
+                    <span data-translate="reset">Reset</span>
+                </button>
+                <button id="export-btn" aria-label="Voorspellingen exporteren">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span data-translate="export">Exporteer</span>
+                </button>
+                <button id="share-btn" aria-label="Bracket delen via link">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                    </svg>
+                    <span data-translate="share">Delen</span>
+                </button>
+                <button id="advice-btn" aria-label="Scorito-advies en aanvoerdersplanner">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 18l2-11 5 5 3-7 3 7 5-5 2 11z"></path>
+                        <line x1="2" y1="21" x2="22" y2="21"></line>
+                    </svg>
+                    <span data-translate="advice">Advies</span>
+                </button>
+                <a href="stats.html" class="header-link">
+                    <button id="stats-btn" aria-label="Simulatie en kansen per ronde">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="20" x2="18" y2="10"></line>
+                            <line x1="12" y1="20" x2="12" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="14"></line>
+                        </svg>
+                        <span data-translate="stats">Simulatie</span>
+                    </button>
+                </a>
+                <a id="feedback-link" href="#" target="_blank" rel="noopener noreferrer" class="header-link">
+                    <button id="feedback-btn" aria-label="Feedback via X" title="Feedback via X">
+                        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                        </svg>
+                        <span data-translate="feedback">Feedback</span>
+                    </button>
+                </a>
+                <a id="tikkie-link" href="#" target="_blank" rel="noopener noreferrer" class="header-link">
+                    <button id="tikkie-btn" aria-label="Steun via Tikkie" title="Steun via Tikkie">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z"></path>
+                        </svg>
+                        <span data-translate="tikkie">Tikkie</span>
+                    </button>
+                </a>
             </div>
         </header>
-        <nav class="tabs" role="tablist" aria-label="Quarter selection">
-            <button class="tab-btn active" data-tab="Q1" role="tab" aria-selected="true"
-                aria-controls="bracket-container">Quarter 1</button>
-            <button class="tab-btn" data-tab="Q2" role="tab" aria-selected="false"
-                aria-controls="bracket-container">Quarter 2</button>
-            <button class="tab-btn" data-tab="Q3" role="tab" aria-selected="false"
-                aria-controls="bracket-container">Quarter 3</button>
-            <button class="tab-btn" data-tab="Q4" role="tab" aria-selected="false"
-                aria-controls="bracket-container">Quarter 4</button>
-            <button class="tab-btn" data-tab="Finals" role="tab" aria-selected="false"
-                aria-controls="bracket-container">Finals</button>
+
+        <div id="placeholder-banner" class="placeholder-banner" hidden></div>
+
+        <div class="progress-section">
+            <div class="progress-info">
+                <div class="progress-label">
+                    <span data-translate="progress_title">Voortgang bracket</span>
+                    <span id="progress-text">0/127</span>
+                </div>
+                <button id="autofill-btn" class="autofill-btn" aria-label="Slim invullen op basis van winkansen">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                    <span data-translate="autofill_btn">Slim invullen</span>
+                </button>
+            </div>
+            <div class="progress-bar-container">
+                <div id="progress-bar-fill" class="progress-bar-fill"></div>
+            </div>
+        </div>
+
+        <nav class="quarter-tabs" role="tablist" aria-label="Kwart kiezen">
+            <button class="quarter-tab-btn active" data-quarter="Q1" role="tab" aria-selected="true"
+                aria-controls="bracket-container" data-translate="q1">Kwart 1</button>
+            <button class="quarter-tab-btn" data-quarter="Q2" role="tab" aria-selected="false"
+                aria-controls="bracket-container" data-translate="q2">Kwart 2</button>
+            <button class="quarter-tab-btn" data-quarter="Q3" role="tab" aria-selected="false"
+                aria-controls="bracket-container" data-translate="q3">Kwart 3</button>
+            <button class="quarter-tab-btn" data-quarter="Q4" role="tab" aria-selected="false"
+                aria-controls="bracket-container" data-translate="q4">Kwart 4</button>
+            <button class="quarter-tab-btn" data-quarter="Finals" role="tab" aria-selected="false"
+                aria-controls="bracket-container" data-translate="finals">Finales</button>
         </nav>
-        <main id="bracket-container" role="tabpanel" aria-label="Bracket visualization">
-            <!-- Bracket will be rendered here -->
+
+        <main id="bracket-container" role="tabpanel" aria-label="Bracket">
+            <!-- Bracket wordt hier gerenderd -->
         </main>
     </div>
 
-    <!-- Modal Container -->
     <div id="modal-container"></div>
 
+    <script src="scorito.js"></script>
     <script src="data.js"></script>
+    <script src="elo.js"></script>
+    <script src="model.js"></script>
     <script src="app.js"></script>
 </body>
 

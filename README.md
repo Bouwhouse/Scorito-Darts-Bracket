@@ -1,305 +1,106 @@
-# 🎯 PDC World Darts Championship 2026 - Interactive Bracket Predictor
+# 🎯 WK Darts 2027 - Bracket & Scorito-planner
 
-A modern, interactive web application for predicting the PDC World Darts Championship 2026 bracket and building your optimal Scorito fantasy team.
+Interactieve bracket voor het PDC WK Darts 2026/27 (Alexandra Palace, 11 december 2026 t/m 3 januari 2027), met een darts-specifiek kansmodel en een planner voor je Scorito-team en aanvoerders.
 
-[![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-yellow.svg)](https://www.ecmascript.org/)
-[![HTML5](https://img.shields.io/badge/HTML-5-orange.svg)](https://developer.mozilla.org/en-US/docs/Web/HTML)
-[![CSS3](https://img.shields.io/badge/CSS-3-blue.svg)](https://developer.mozilla.org/en-US/docs/Web/CSS)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](#license)
+Opvolger van de WK 2026-bracket, uitgebreid met alle functies van de US Open 2026-site.
 
-## ✨ Features
+## Functies
 
-### 🎲 Interactive Bracket Management
-- **Click-to-Select**: Easily pick winners by clicking on players in each matchup
-- **Auto-Progression**: Winners automatically advance to the next round
-- **Smart Clearing**: Changing a pick automatically clears all dependent future rounds
-- **Quarter Navigation**: Seamless tab navigation between quarters (Q1-Q4) and Finals
-- **Visual Feedback**: Clear winner highlighting with smooth animations
+**Bracket**
+- Klik winnaars aan per kwart (Q1-Q4) en de finales; winnaars schuiven automatisch door.
+- Verander je een keuze, dan verdwijnt alleen de afvaller uit latere rondes. Keuzes in de andere helft blijven staan.
+- Na elke klik scrolt de pagina naar de volgende open wedstrijd, met een korte highlight.
+- Bij elke speler staan zijn Scorito-klasse, positie op de Order of Merit en zijn winkans in déze ronde.
+- Kies je tegen het model in (winkans onder 40%), dan krijgt de speler een rood **Stunt**-label.
+- Bijnamen aan/uit, voortgangsbalk (x/127), volledig met toetsenbord te bedienen (Tab + Enter).
 
-### 🏆 Scorito Fantasy Team Integration
-- **Smart Recommendations**: AI-powered team suggestions based on your predictions
-- **Class-Based System**: Players categorized into classes A-F with requirements:
-  - Class A-D: 3 players each
-  - Class E-F: 4 players each
-- **Win Predictions**: See predicted wins for each player in your team
-- **Optimized Selection**: Algorithm considers both predicted performance and seeding
+**Slim invullen**
+- Vult alle lege wedstrijden in door per wedstrijd te "dobbelen" met de modelkans. Je krijgt dus een realistisch toernooi met verrassingen, niet alleen favorieten.
 
-### 🎨 Modern User Experience
-- **Custom Modal Dialogs**: Polished modals replacing browser alerts
-- **Dark/Light Themes**: Beautiful theme toggle with localStorage persistence
-- **Smooth Animations**: Professional slide-in effects and transitions
-- **Responsive Design**: Works seamlessly on desktop and mobile devices
-- **Player Nicknames**: Toggle nickname display ('The Iceman', 'Mighty Mike', etc.)
+**Scorito-advies & aanvoerdersplanner** (knop *Advies*)
+- Aanbevolen team van 20 spelers (3 A, 3 B, 3 C, 3 D, 4 E, 4 F), op basis van de punten die spelers in jouw bracket pakken.
+- Per speler: zeges, punten in jouw bracket en verwachte punten volgens het model.
+- Aanvoerder per ronde (x3 in ronde 1-4, x4 vanaf de kwartfinale), met verwachte waarde, kans dat je pad klopt, tegenstander en een korte analyse.
+- *Optimaliseer aanvoerders* kiest per ronde de hoogste verwachte waarde uit je team.
+- De gekozen aanvoerder krijgt een gouden badge in de bracket.
 
-### 💾 Data Management
-- **Auto-Save**: All predictions automatically saved to browser localStorage
-- **Export Function**: Download predictions as formatted text file
-- **Reset Option**: Clear bracket with confirmation dialog
-- **Data Validation**: Built-in validation ensures data integrity
+**Simulatiepagina** (knop *Simulatie*)
+- Exact doorgerekende kans per speler om elke ronde te winnen, plus verwachte Scorito-punten.
+- Top 3 beste waarde per klasse, filters op klasse en kwart, zoeken, sorteren op elke kolom.
 
-### 🔗 Social Sharing
-- **Shareable Links**: Generate a unique URL for your specific predictions
-- **One-Click Copy**: Easily copy link to clipboard to share with friends
-- **Auto-Loading**: Opening a shared link automatically loads the predicted bracket
-- **Secure Encoding**: Predictions encoded in URL-safe format
+**Overig**
+- NL/EN-schakelaar, donker/licht thema, alles wordt onthouden in de browser.
+- Delen via link (inclusief aanvoerders) en exporteren naar tekstbestand (inclusief team en aanvoerders).
 
+## Het kansmodel (model.js)
 
-### ♿ Accessibility
-- **Semantic HTML5**: Proper document structure with `<nav>`, `<main>` elements
-- **ARIA Labels**: Full screen reader support
-- **Keyboard Navigation**: Tab-friendly interface
-- **High Contrast**: WCAG-compliant color schemes
+Er zijn twee modellen, te kiezen met het keuzemenu in de header (ook op de simulatiepagina):
 
-## 🚀 Quick Start
+- **Elo** (standaard): de Elo-ratings uit `elo.js`. Het Elo-verschil wordt gelezen als de winkans in een wedstrijd over best of 11 legs (het gebruikelijke vloerformat). Daaruit wordt de kans per leg teruggerekend. Namen worden slim gematcht (accenten, ł, ü/ue), dus "Białecki" vindt ook "Bialecki". Spelers die niet in de lijst staan, krijgen een schatting op basis van hun Scorito-klasse.
+- **Ranking**: een rating afgeleid van de PDC Order of Merit (`seed` in data.js): `1800 - 60 × ln(positie)`.
 
-### Option 1: Direct Usage
-```bash
-# Clone or download the repository
-cd Scorito-Darts-Bracket-main
+Een `rating`-veld op een speler in data.js gaat altijd voor.
 
-# Open in browser
-open index.html  # macOS
-xdg-open index.html  # Linux
-start index.html  # Windows
-```
+1. **Rating**: Elo of ranking, zie hierboven.
+2. **Leg**: het ratingverschil wordt een kans per leg.
+3. **Set**: first to 3 legs.
+4. **Wedstrijd**: first to N sets, afhankelijk van de ronde:
 
-### Option 2: Local Server (Recommended)
-```bash
-# Using Python 3
-python3 -m http.server 8000
+| Ronde | Format |
+|---|---|
+| 1e en 2e ronde | Bo5 sets |
+| 3e en 4e ronde | Bo7 sets |
+| Kwartfinale | Bo9 sets |
+| Halve finale | Bo11 sets |
+| Finale | Bo13 sets |
 
-# Using Node.js
-npx http-server
+Daardoor heeft dezelfde underdog in ronde 1 veel meer kans dan in de finale, net als in het echt.
 
-# Then open http://localhost:8000 in your browser
-```
+De Scorito-puntentabel en de aanvoerdersfactor (x3 in ronde 1-4, x4 vanaf de kwartfinale) staan in `model.js`. Ze zijn op 29 november 2026 gecontroleerd met de officiële spelregels in de Scorito Dartsmanager.
 
-### Option 3: Live Server Extension
-Use the [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) VS Code extension for instant reload during development.
+## Scorito-veld (scorito.js)
 
-## 📖 How to Use
+`scorito.js` bevat het officiële veld uit de Scorito Dartsmanager (opgehaald 29 november 2026): 121 van de 128 spelers, met klasse, Order of Merit-positie, vlag, bijnaam en Scorito-ID. Verdeling: A 5, B 8, C 8, D 13, E 47, F 40. De laatste 7 plekken volgen via late kwalificaties.
 
-### Making Predictions
-1. **Navigate Quarters**: Click tabs (Quarter 1-4, Finals) to view different sections
-2. **Select Winners**: Click on a player's name to advance them to the next round
-3. **View Progress**: Selected players are highlighted in green
-4. **Modify Picks**: Click a different player to change your selection
-5. **Note**: Changing early-round picks automatically clears affected future rounds
+`data.js` haalt klasse, ranking, vlag en bijnaam automatisch uit dit bestand. Andere schrijfwijzen (bijv. "Mickey Mansell" / "Michael Mansell") staan in `NAME_ALIASES` in data.js en in `ELO_ALIASES` in elo.js.
 
-### Scorito Team Advice
-1. Click the **"Get Advice"** button in the header
-2. View recommended players for each class (A-F)
-3. Recommendations based on:
-   - Number of predicted wins
-   - Player seeding/ranking
-   - Class distribution requirements
+## ✅ Na de loting: data vervangen
 
-### Managing Your Bracket
-- **Export**: Download your predictions as `pdc-2026-predictions.txt`
-- **Reset**: Clear all selections (with confirmation)
-- **Theme**: Toggle between light and dark modes
-- **Nicknames**: Show/hide player nicknames
+De loting is naar verwachting op **maandag 30 november 2026**. Tot die tijd draait de site op de loting van het WK 2026 als testdata (met een gele banner).
 
-### Sharing Your Bracket
-1. Click the **"🔗 Share Bracket"** button in the header
-2. A modal will appear with your unique shareable link
-3. Click **"Copy Link"** to copy it to your clipboard
-4. Send the link to friends! When they open it, they'll see your predictions
+1. Open `data.js`.
+2. Zet in `DRAW_2027` de 128 namen in lotingvolgorde: wedstrijd 1 boven, wedstrijd 1 onder, wedstrijd 2 boven, enzovoort. Elke 32 namen is één kwart. Alleen de naam is genoeg.
+3. Zodra er precies 128 namen staan, schakelt de site vanzelf over: de banner verdwijnt en oude testvoorspellingen worden genegeerd.
+4. Open de console (F12): bij *Niet (of nog niet) in het Scorito-veld* zie je namen die niet gekoppeld konden worden. Voeg die toe aan `NAME_ALIASES`, of zet ze als object in `DRAW_2027` met een eigen klasse.
+5. Spelers zonder Elo hebben een `~` voor hun getal in de bracket; voeg zo nodig een alias toe in `elo.js`.
 
+## Lokaal draaien & deployen
 
-## 🏗️ Project Structure
+Geen build nodig: open `index.html` in je browser, of draai `npx serve .`. Voor Netlify/Vercel/GitHub Pages: build command leeg, publish directory `.`.
 
-```
-Scorito-Darts-Bracket-main/
-├── index.html          # Application entry point
-├── styles.css          # Styling with CSS variables
-├── app.js              # Core application logic
-├── data.js             # Player data and bracket structure
-├── README.md           # This file
-└── assets/             # Icons and images
-    ├── favicon.png
-    ├── apple-touch-icon.png
-    └── web-app-manifest-*.png
-```
+## Bestanden
 
-## 🛠️ Technical Details
+| Bestand | Inhoud |
+|---|---|
+| `index.html` | Bracketpagina |
+| `app.js` | Bracketlogica, advies, aanvoerdersplanner, delen, export, vertalingen |
+| `model.js` | Kansmodel, toernooiformat, Scorito-punten (gedeeld door beide pagina's) |
+| `data.js` | Loting (DRAW_2027) en testloting, verrijkt met scorito.js |
+| `scorito.js` | Officieel Scorito-veld: klassen, ranking, bijnamen (29 november 2026) |
+| `elo.js` | Elo-ratings (277 spelers, 29 november 2026) |
+| `stats.html` + `stats.js` | Simulatiepagina |
+| `styles.css` | Vormgeving (dartsbord rood/groen, licht en donker) |
 
-### Technologies
-- **Vanilla JavaScript (ES6+)**: No frameworks, pure modern JS
-- **CSS3 Custom Properties**: Dynamic theming system
-- **HTML5 Semantic Elements**: Accessibility-first structure
-- **LocalStorage API**: Client-side data persistence
-- **Google Fonts**: Inter & Outfit typefaces
+## Links en pop-up voor feedback of Tikkie
 
-### Code Architecture
+De links voor Feedback (X) en Tikkie staan bovenaan `app.js` in `CONFIG.LINKS`. Een Tikkie-verzoek verloopt na een tijdje; zet dan een nieuwe link in `CONFIG.LINKS.TIKKIE`.
 
-#### Configuration (`app.js`)
-```javascript
-const CONFIG = {
-    STORAGE_KEYS: {...},      // LocalStorage management
-    ROUNDS: {...},            // Tournament structure
-    QUARTER_CONFIGS: {...},   // Tab configurations
-    SCORITO_REQUIREMENTS: {...} // Fantasy team rules
-};
-```
+Bezoekers krijgen af en toe een pop-up met de vraag om feedback te geven op X of een kleine donatie via Tikkie te doen:
+- zodra hun bracket helemaal is ingevuld (met de hand of via Slim invullen), of
+- vanaf hun 3e bezoek, na 20 seconden.
 
-#### Modular Organization
-- **State Management**: Centralized application state
-- **Modal System**: Custom dialog components
-- **Bracket Logic**: Game rules and progression
-- **Rendering Engine**: Efficient DOM updates
-- **Error Handling**: Graceful fallbacks for localStorage failures
-
-#### Data Validation (`data.js`)
-```javascript
-// Validates 128 players, class distribution, data integrity
-validateBracketData();
-```
-
-### Browser Compatibility
-- **Chrome/Edge**: 90+
-- **Firefox**: 88+
-- **Safari**: 14+
-- **Opera**: 76+
-
-**Requirements**: ES6 support, LocalStorage API, CSS Custom Properties
-
-## 📊 Player Data
-
-The bracket includes all 128 players from the PDC World Darts Championship 2026:
-- **Seeded Players**: Ranks 1-96
-- **Unseeded Players**: Qualifier winners
-- **Class Distribution**: A (6 players) → F (lowest tier)
-- **Metadata**: Country flags, nicknames, tournament seeding
-
-## 🎨 Customization
-
-### Modifying Theme Colors
-Edit CSS custom properties in `styles.css`:
-```css
-:root {
-    --accent-color: #2563eb;  /* Primary brand color */
-    --class-a-color: #ef4444; /* Class A badge color */
-    /* ... more variables */
-}
-```
-
-### Updating Player Data
-Edit `bracketData` array in `data.js`:
-```javascript
-const bracketData = [
-    { 
-        name: "Player Name", 
-        seed: 1, 
-        class: "A", 
-        flag: "🏴", 
-        nickname: "The Ace" 
-    },
-    // ... 127 more players
-];
-```
-
-## 🧪 Development
-
-### Code Quality Features
-- ✅ JSDoc documentation for all functions
-- ✅ Error handling with try-catch blocks
-- ✅ Modular code organization
-- ✅ No global namespace pollution
-- ✅ Consistent code formatting
-- ✅ Data validation on load
-
-### Performance Optimizations
-- Efficient DOM manipulation (minimal reflows)
-- Event delegation where applicable
-- LocalStorage caching
-- CSS animations via GPU-accelerated properties
-
-## 🐛 Troubleshooting
-
-### Predictions Not Saving
-- **Issue**: Browser blocking localStorage
-- **Solution**: Check browser privacy settings, ensure cookies/storage enabled
-
-### Console Errors
-- **Check**: Open DevTools (F12) → Console tab
-- **Look For**: Data validation output, error messages
-- **Common Fix**: Clear localStorage and refresh
-
-### Styling Issues
-- **Issue**: Theme not loading correctly
-- **Solution**: Hard refresh (Ctrl+Shift+R / Cmd+Shift+R)
-
-## 🤝 Contributing
-
-Contributions are welcome! Please follow these guidelines:
-
-1. **Fork** the repository
-2. **Create** a feature branch (`git checkout -b feature/AmazingFeature`)
-3. **Commit** your changes (`git commit -m 'Add AmazingFeature'`)
-4. **Push** to the branch (`git push origin feature/AmazingFeature`)
-5. **Open** a Pull Request
-
-### Development Setup
-```bash
-git clone https://github.com/yourusername/Scorito-Darts-Bracket.git
-cd Scorito-Darts-Bracket
-# No build step required - pure vanilla JS!
-```
-
-## 📝 Future Enhancements
-
-Potential improvements for future versions:
-- [ ] TypeScript migration for type safety
-- [ ] Unit test coverage with Jest
-- [ ] Progressive Web App (PWA) with offline support
-- [ ] Drag-and-drop bracket interaction
-- [ ] Social sharing with URL-encoded predictions
-- [ ] Live score integration
-- [ ] Multi-language support
-- [ ] Historical tournament data comparison
-
-## 📄 License
-
-This project is licensed under the MIT License - see below for details:
-
-```
-MIT License
-
-Copyright (c) 2025 Erik Bouwhuis
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
-
-## 🙏 Acknowledgments
-
-- **PDC**: Professional Darts Corporation for the tournament
-- **Scorito**: Fantasy sports platform integration
-- **Google Fonts**: Inter and Outfit typefaces
-- **Community**: All contributors and users
-
-## 📧 Contact
-
-**Erik Bouwhuis**
+De pop-up verschijnt nooit bovenop een andere pop-up en niet bij het openen van een gedeelde link. Klikt iemand op X of Tikkie, dan komt hij nooit meer terug; bij "Later" komt hij na 12 uur terug (het toernooi duurt maar een paar weken). Je stelt dit in bij `CONFIG.SUPPORT_PROMPT` in `app.js`.
 
 ---
 
-<div align="center">
-Made with ❤️ for darts fans worldwide | Built with vanilla JavaScript
-</div>
+MIT-licentie · Erik Bouwhuis

@@ -26,7 +26,75 @@
  */
 
 const DRAW_2027 = [
-    // "Luke Littler", "...", (128 namen)
+    // Loting 30 november 2026 (bron: Scorito Dartsmanager), per regel één wedstrijd uit ronde 1
+    // Kwart 1
+    "Luke Littler", "Christian Kist",
+    "Maik Kuivenhoven", "Adam Sevada",
+    "Joe Cullen", "Tommy Morris",
+    "Scott Williams", "Jeffrey de Zwaan",
+    "Chris Dobey", "Cor Dekker",
+    "Ian White", "Kam Weng Cheng",
+    "Kevin Doets", "Dawid Herberg",
+    "Connor Scutt", "Carl Wilson",
+    "James Wade", "Beau Greaves",
+    "Gabriel Clemens", "Mal Cuming",
+    "Cameron Menzies", "Jack Drayton",
+    "Jeffrey de Graaf", "David Fidler",
+    "Nathan Aspinall", "Jimmy van Schie",
+    "Callan Rydz", "Kaya Baysal",
+    "Rob Cross", "Derek Coulson",
+    "Ricardo Pietreczko", "Daniel Klose",
+    // Kwart 2
+    "Luke Humphries", "Owen Bates",
+    "Bradley Brooks", "Paul Krohne",
+    "William O'Connor", "Lihao Wen",
+    "Ritchie Edhouse", "Darius Labanauskas",
+    "Josh Rock", "Adam Gawlas",
+    "James Hurrell", "Charlie Manby",
+    "Jermaine Wattimena", "Jesus Salate",
+    "Ricky Evans", "Darryl Pilgrim",
+    "Jonny Clayton", "Joe Hunt",
+    "Cristo Reyes", "Archie Self",
+    "Andrew Gilding", "Lok-Yin Lee",
+    "Kim Huybrechts", "Haruki Muramatsu",
+    "Martin Schindler", "Mario Vandenbogaerde",
+    "Karel Sedlacek", "David Munyua",
+    "Krzysztof Ratajski", "Jim Long",
+    "Sebastian Bialecki", "Christian Perez",
+    // Kwart 3
+    "Gian van Veen", "Fred Krueger",
+    "Peter Wright", "Henry Coates",
+    "Daryl Gurney", "András Borbély",
+    "Mensur Suljovic", "Stef Kosters",
+    "Danny Noppert", "Brayden Hall",
+    "Justin Hood", "Daniel Larsson",
+    "Gary Anderson", "Jurjen van der Velde",
+    "Michael Smith", "Brody Klinge",
+    "Ross Smith", "Rusty-Jake Rodriguez",
+    "Robert Owen", "David Cameron",
+    "Niels Zonneveld", "Gary Mawson",
+    "Madars Razma", "Paolo Nebrida",
+    "Stephen Bunting", "Motomu Sakai",
+    "Lukas Wenig", "Vicky Pruim",
+    "Dirk van Duijvenbode", "Rudie van Staden",
+    "Raymond van Barneveld", "Gemma Hayter",
+    // Kwart 4
+    "Gerwyn Price", "Raymond Smith",
+    "Alan Soutar", "Alexander Merkx",
+    "Niko Springer", "Tom Bissell",
+    "Brendan Dolan", "Ryuta Arihara",
+    "Ryan Searle", "Tom Sykes",
+    "Michael Mansell", "Cameron Crabtree",
+    "Luke Woodhouse", "Ben Robb",
+    "Richard Veenstra", "Man-Lok Leung",
+    "Michael van Gerwen", "José Marques",
+    "Keane Barry", "Fallon Sherrock",
+    "Ryan Joyce", "Leon Weber",
+    "Mike De Decker", "Nitin Kumar",
+    "Wessel Nijman", "Jamai van den Herik",
+    "Max Hopp", "Greg Ritchie",
+    "Damon Heta", "Anton Östlund",
+    "Dave Chisnall", "Lisa Ashton"
 ];
 
 const TEST_DRAW_2026 = [
@@ -120,7 +188,7 @@ const NAME_ALIASES = {
     "Cam Crabtree": "Cameron Crabtree",
     "Mickey Mansell": "Michael Mansell",
     "Rob Owen": "Robert Owen",
-    "Darryl Pilgrim": "Darry Pilgrim",
+    "Darry Pilgrim": "Darryl Pilgrim",
     "Dominik Grüllich": "Dominik Gruellich"
 };
 
@@ -135,8 +203,8 @@ const SCORITO_BY_NAME = new Map();
 });
 
 function findScoritoPlayer(name) {
-    const target = NAME_ALIASES[name] || name;
-    return SCORITO_BY_NAME.get(normalizePlayerName(target)) || SCORITO_BY_NAME.get(loosePlayerName(target)) || null;
+    const lookup = (n) => SCORITO_BY_NAME.get(normalizePlayerName(n)) || SCORITO_BY_NAME.get(loosePlayerName(n)) || null;
+    return lookup(name) || (NAME_ALIASES[name] ? lookup(NAME_ALIASES[name]) : null);
 }
 
 function enrichPlayer(entry) {

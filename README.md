@@ -60,13 +60,13 @@ De Scorito-puntentabel en de aanvoerdersfactor (x3 in ronde 1-4, x4 vanaf de kwa
 
 ## Scorito-veld (scorito.js)
 
-`scorito.js` bevat het officiële veld uit de Scorito Dartsmanager (opgehaald 29 november 2026): 121 van de 128 spelers, met klasse, Order of Merit-positie, vlag, bijnaam en Scorito-ID. Verdeling: A 5, B 8, C 8, D 13, E 47, F 40. De laatste 7 plekken volgen via late kwalificaties.
+`scorito.js` bevat het officiële veld uit de Scorito Dartsmanager (bijgewerkt 30 november 2026, na de loting): alle 128 spelers, met klasse, Order of Merit-positie, vlag, bijnaam en Scorito-ID. Verdeling: A 5, B 8, C 8, D 13, E 48, F 46.
 
 `data.js` haalt klasse, ranking, vlag en bijnaam automatisch uit dit bestand. Andere schrijfwijzen (bijv. "Mickey Mansell" / "Michael Mansell") staan in `NAME_ALIASES` in data.js en in `ELO_ALIASES` in elo.js.
 
 ## ✅ Na de loting: data vervangen
 
-De loting is naar verwachting op **maandag 30 november 2026**. Tot die tijd draait de site op de loting van het WK 2026 als testdata (met een gele banner).
+De loting van **maandag 30 november 2026** staat in `DRAW_2027` (bron: Scorito Dartsmanager). De stappen hieronder zijn voor als je hem ooit opnieuw moet invullen, bijvoorbeeld bij een afmelding.
 
 1. Open `data.js`.
 2. Zet in `DRAW_2027` de 128 namen in lotingvolgorde: wedstrijd 1 boven, wedstrijd 1 onder, wedstrijd 2 boven, enzovoort. Elke 32 namen is één kwart. Alleen de naam is genoeg.

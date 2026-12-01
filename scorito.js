@@ -114,7 +114,7 @@ const SCORITO_FIELD = [
     { name: "Cameron Crabtree", class: "F", seed: null, flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", nickname: "Shazam", scoritoId: 576 },
     { name: "Carl Wilson", class: "F", seed: null, flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", nickname: "Gok", scoritoId: 604 },
     { name: "Christian Perez", class: "F", seed: null, flag: "🇵🇭", nickname: "Ian", scoritoId: 190 },
-    { name: "Cor Dekker", class: "F", seed: null, flag: "🇳🇱", nickname: "The Sheriff", scoritoId: 584 },
+    { name: "Cor Dekker", class: "F", seed: null, flag: "🇳🇴", nickname: "The Sheriff", scoritoId: 584 },
     { name: "Daniel Klose", class: "F", seed: null, flag: "🇩🇪", nickname: "Dan The Man", scoritoId: 608 },
     { name: "Daniel Larsson", class: "F", seed: null, flag: "🇸🇪", nickname: "", scoritoId: 193 },
     { name: "David Cameron", class: "F", seed: null, flag: "🇨🇦", nickname: "Excalibur", scoritoId: 231 },
